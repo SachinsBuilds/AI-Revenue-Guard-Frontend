@@ -1,0 +1,52 @@
+'use client'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import  React, { useState } from 'react'
+
+
+
+export default function SignInPage(){
+     const [email,setEmail] = useState('')
+    const [password,setPassword] = useState('')
+    const [username,setUsername] = useState('')
+    const router = useRouter()
+
+    async function handleSignIn(e:React.FormEvent<HTMLFormElement>){
+        e.preventDefault()
+         const res = await fetch('http://localhost:3001/auth/signup',{
+        method:'POST',
+        headers:{'Content-type':'application/json'},
+        body:JSON.stringify({email,username,password})
+    })
+    const data = await res.json();
+
+    if(data.token){
+        localStorage.setItem('token',data.token) //save jwt
+        router.push('/dashboard')
+    }
+
+
+    }
+   
+  return (
+    <div  className='min-h-screen flex items-center justify-center bg-gray-950'>
+    <div className='bg-gray-950 p-8 rounded-xl w-96 mt-50 shadow-lg shadow-blue-500/50 text-center'>
+    <img src={'D:\ai-revenue-guard saas\frontend\ai-revenue-guard-frontend\public\lucid-origin_A_modern_minimalist_tech_logo_for_AI_Revenue_Guard_dark_background_a_shield_shap-0.jpg'} alt="" />
+        <h2 className='text-2xl tracking-wider font-bold'>AI Revenue Guard</h2>
+        <p className='tracking-tight text-slate-500 text-center mb-6'>Sign in to your Account</p>
+        <form onSubmit={handleSignIn} className='flex flex-col gap-1'>
+            <label htmlFor="" className='flex flex-col text-slate-400 text-sm mr-65'>
+                Username<br />
+                <input className='mt-1 bg-gray-800 border border-gray-700 rounded-md px-3 py-2 text-white shadow-xs outline-none focus:shadow-blue-500 w-80' onChange={e => setUsername(e.target.value)} type="text" placeholder='Enter Username' /></label><br />
+
+            <label htmlFor="" className='flex flex-col text-slate-400 text-sm mr-68'>Email<br /><input className='mt-1 bg-gray-800 border border-gray-700 rounded-md px-3 py-2 text-white shadow-xs outline-none focus:shadow-blue-500 w-80'  onChange={e => setEmail(e.target.value)} type="email" placeholder='Enter Email' /></label><br />
+            <label htmlFor="" className='flex flex-col text-slate-400 text-sm mr-65'>Password<br /><input className='mt-1 bg-gray-800 border border-gray-700 rounded-md px-3 py-2 text-white shadow-xs outline-none focus:shadow-blue-500 w-80'  onChange={e => setPassword(e.target.value)} type="password" placeholder='Enter Password' /></label><br />
+            <button className='mt-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-md transition-colors cursor-pointer' type='submit'>Signin</button>
+            <fieldset><legend className='text-white'>Or</legend></fieldset>
+            <Link href='/api/auth/login'><button className='bg-gray-900 text-center h-8 rounded-lg font-medium tracking-tight cursor-pointer w-80'>Sign In to existing Account</button></Link>
+        </form>
+    </div>
+    </div>
+  )
+
+}

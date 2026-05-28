@@ -1,0 +1,87 @@
+'use client'
+import Link from 'next/link'
+import React, { useEffect, useState } from 'react'
+
+interface User{
+  user: string
+  username:string,
+  email:string
+}
+
+const Sidebar = () => {
+     const [user,setUser] = useState<User>({user:'',username:'',email:''})
+       useEffect(() => {
+             async function getdata(){
+               const gettoken = localStorage.getItem('token')
+             const res = await fetch('http://localhost:3001/stats',{
+           method:'GET',
+           headers:{'Content-type':'application/json',
+             'Authorization':`Bearer ${gettoken}`
+           },
+           
+         })
+         const data = await res.json()
+         console.log(data)
+         setUser(data.user)
+         
+     
+     
+     
+     
+       }
+     getdata()
+         },[])
+  return (
+    // <div className='w-50 bg-slate-800 h-165'>
+    //     <h1>AI Revenue Guard</h1>
+    //     <p>Analytics</p>
+    //     <Link href='/dashboard'><button>Dashboard</button><br /></Link>
+    //     <Link href='/project'><button>Projects</button><br /></Link>
+    //     <Link href='/settings'><button>Settings</button></Link>
+
+
+    //     <h3>{user.username}</h3>
+    //     <p>{user.email}</p>
+
+    //     <button>Logout</button>
+    // </div>
+
+     <div className='w-64 bg-gray-950 h-screen flex flex-col justify-between p-4 border-r border-gray-800 fixed'>
+      <div>
+        <div className='mb-8 mt-2'>
+          <h1 className='text-white font-bold text-lg'>AI Revenue Guard</h1>
+          <p className='text-gray-500 text-xs'>Analytics</p>
+        </div>
+        <nav className='flex flex-col gap-1'>
+          <Link href='/dashboard'>
+            <div className='flex items-center gap-3 px-3 py-2 rounded-md text-white active:bg-blue-600 cursor-pointer'>
+              <span>Dashboard</span>
+            </div>
+          </Link>
+          <Link href='/project'>
+            <div className='flex items-center gap-3 px-3 py-2 rounded-md text-gray-400 hover:bg-gray-800 hover:text-white cursor-pointer transition-colors active:bg-blue-600 '>
+              <span>Projects</span>
+            </div>
+          </Link>
+          {/* <Link href='/demo'>
+            <div className='flex items-center gap-3 px-3 py-2 rounded-md text-gray-400 hover:bg-gray-800 hover:text-white cursor-pointer transition-colors active:bg-blue-600'>
+              <span>Demo</span>
+            </div>
+          </Link> */}
+          <Link href='/settings'>
+            <div className='flex items-center gap-3 px-3 py-2 rounded-md text-gray-400 hover:bg-gray-800 hover:text-white cursor-pointer transition-colors active:bg-blue-600'>
+              <span>Settings</span>
+            </div>
+          </Link>
+        </nav>
+      </div>
+      <div className='border-t border-gray-800 pt-4'>
+        <p className='text-white text-sm font-medium'>{user.username}</p>
+        <p className='text-gray-500 text-xs mb-3'>{user.email}</p>
+        <Link href='/api/auth/login'><button className='text-gray-400 hover:text-white text-sm transition-colors'>Logout</button></Link>
+      </div>
+    </div>
+  )
+}
+
+export default Sidebar

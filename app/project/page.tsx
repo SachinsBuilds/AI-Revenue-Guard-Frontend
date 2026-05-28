@@ -11,7 +11,7 @@ interface Project{
 export default function ProjectPage(){
   const [name,setName] = useState<string>('')
   const [showForm,setShowForm] = useState(false);
-  const [projects,setProjects] = useState<Project[]>([{name: '',apiKey:'',id:0,createdAt:''}])
+  const [projects,setProjects] = useState<Project[]>([])
 
 
   async function handleProject(e:React.FormEvent<HTMLFormElement>) {

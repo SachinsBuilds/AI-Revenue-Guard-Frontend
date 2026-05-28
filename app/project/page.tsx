@@ -31,7 +31,7 @@ export default function ProjectPage(){
   useEffect(() => {
     async function getdata(){
       const gettokenagain = localStorage.getItem('token')
-      const resultpro = await fetch('http://localhost:3001/stats',{
+      const resultpro = await fetch('https://ai-revenue-guard-production.up.railway.app/stats',{
         method:'GET',
         headers:{'Content-type':'application/json',
         'Authorization':`Bearer ${gettokenagain}`}

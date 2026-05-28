@@ -9,11 +9,11 @@ interface User{
 }
 
 const Sidebar = () => {
-     const [user,setUser] = useState<User[]>([])
+     const [user,setUser] = useState<User>({user:'',username:'',email:''})
        useEffect(() => {
              async function getdata(){
                const gettoken = localStorage.getItem('token')
-             const res = await fetch('http://localhost:3001/stats',{
+             const res = await fetch('https://ai-revenue-guard.vercel.app/stats',{
            method:'GET',
            headers:{'Content-type':'application/json',
              'Authorization':`Bearer ${gettoken}`

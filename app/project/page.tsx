@@ -17,7 +17,7 @@ export default function ProjectPage(){
   async function handleProject(e:React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const gettoken = localStorage.getItem('token')
-    const res = await fetch('http://localhost:3001/create/project',{
+    const res = await fetch('ai-revenue-guard-production.up.railway.app/create/project',{
       method:'POST',
       headers:{'Content-type':'application/json','Authorization':`Bearer ${gettoken}`},
       body:JSON.stringify({name})

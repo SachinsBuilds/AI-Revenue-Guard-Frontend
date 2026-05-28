@@ -10,7 +10,7 @@ export default function Setting(){
      async function handlewebhook(e:React.FormEvent<HTMLFormElement>){
       e.preventDefault()
       const gettoken = localStorage.getItem('token')
-      const res = await fetch('http://localhost:3001/slackwebhook',{
+      const res = await fetch('ai-revenue-guard-production.up.railway.app/slackwebhook',{
         method:'POST',
         headers:{'Content-type':'application/json','Authorization':`Bearer ${gettoken}`},
         body:JSON.stringify({Webhookurl})

@@ -9,7 +9,7 @@ interface User{
 }
 
 const Sidebar = () => {
-     const [user,setUser] = useState<User[]>([{user:'',username:'',email:''}])
+     const [user,setUser] = useState<User[]>([])
        useEffect(() => {
              async function getdata(){
                const gettoken = localStorage.getItem('token')

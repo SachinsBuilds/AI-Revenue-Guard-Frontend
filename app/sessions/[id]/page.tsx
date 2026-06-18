@@ -50,7 +50,7 @@ export default function SessionPage(){
         async function getid(){
 
     const id = session.id;
-             const getoneid = await fetch(`http://localhost:3001/sessions/single/${id}`,{
+             const getoneid = await fetch(`http://ai-revenue-guard-production-e120.up.railway.app/sessions/single/${id}`,{
                 method:'GET',
                 headers:{'Content-type':'application/json'}
              })

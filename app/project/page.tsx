@@ -11,13 +11,13 @@ interface Project{
 export default function ProjectPage(){
   const [name,setName] = useState<string>('')
   const [showForm,setShowForm] = useState(false);
-  const [projects,setProjects] = useState<Project[]>([])
+  const [projects,setProjects] = useState<Project[]>([{name: '',apiKey:'',id:0,createdAt:''}])
 
 
   async function handleProject(e:React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const gettoken = localStorage.getItem('token')
-    const res = await fetch('https://ai-revenue-guard-production.up.railway.app/create/project',{
+    const res = await fetch('http://localhost:3001/create/project',{
       method:'POST',
       headers:{'Content-type':'application/json','Authorization':`Bearer ${gettoken}`},
       body:JSON.stringify({name})
@@ -31,7 +31,7 @@ export default function ProjectPage(){
   useEffect(() => {
     async function getdata(){
       const gettokenagain = localStorage.getItem('token')
-      const resultpro = await fetch('https://ai-revenue-guard-production.up.railway.app/stats',{
+      const resultpro = await fetch('http://localhost:3001/stats',{
         method:'GET',
         headers:{'Content-type':'application/json',
         'Authorization':`Bearer ${gettokenagain}`}
@@ -56,7 +56,7 @@ export default function ProjectPage(){
           <h1 className='text-3xl font-bold'>Projects</h1>
           <p className='text-gray-500 mt-1'>Manage your projects and track frustration events</p>
         </div>
-        <button onClick={() => setShowForm(!showForm)} className='flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors font-medium'>
+        <button onClick={() => setShowForm(!showForm)} className='flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors font-medium cursor-pointer '>
           + New Project
         </button>
       </div>
@@ -99,9 +99,9 @@ export default function ProjectPage(){
             ))}
           </div> */}
 
-          <div className='grid grid-cols-2 gap-2'>
+          <div className='grid grid-cols gap-2'>
   {projects.map(p => (
-    <div key={p.id} className='bg-gray-950 border border-gray-800 rounded-xl p-6 flex flex-col gap-4 w-135'>
+    <div key={p.id} className='bg-gray-950 border border-gray-800 rounded-xl p-6 flex flex-col gap-4 w-251'>
       <div className='flex items-start justify-between'>
         <div>
           <h1 className='text-white font-bold text-xl'>{p.name}</h1>

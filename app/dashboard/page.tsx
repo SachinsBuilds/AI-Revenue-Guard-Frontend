@@ -26,7 +26,7 @@ export default function DashBoard(){
     useEffect(() => {
         async function getdata(){
           const gettoken = localStorage.getItem('token')
-        const res = await fetch('https://ai-revenue-guard-production.up.railway.app/stats',{
+        const res = await fetch('http://localhost:3001/stats',{
       method:'GET',
       headers:{'Content-type':'application/json',
         'Authorization':`Bearer ${gettoken}`
@@ -122,10 +122,10 @@ getdata()
   </tr>
 ) : (
   user.map(u => (
-    <tr key={u.id} className='border-b border-gray-800 hover:bg-gray-800/50 transition-colors'>
-      <td className='py-4'><span className='px-2 py-1 rounded text-xs bg-red-500/20 text-red-400 border border-red-500/30'>{u.message}</span></td>
-      <td className='py-4 text-gray-400 text-sm'>{u.url}</td>
-      <td className='py-4'><span className='px-2 py-1 rounded text-xs bg-blue-500/20 text-blue-400 border border-blue-500/30'>{u.status}</span></td>
+    <tr key={u.id} className='border-b border-gray-800 hover:bg-gray-800/50 transition-colors cursor-pointer'>
+      <td className='py-4'><span className='px-2 py-1 rounded-full text-xs bg-red-500/20 text-red-400 border border-red-500/30'>{u.message}</span></td>
+      <td className='py-4 text-gray-400 text-sm  font-mono'>{u.url}</td>
+      <td className='py-4'><span className='px-2 py-1 rounded-full text-xs bg-blue-500/20 text-blue-400 border border-blue-500/30'>{u.status}</span></td>
       <td className='py-4 text-gray-400 text-sm'>{u.timestamp}</td>
     </tr>
   ))

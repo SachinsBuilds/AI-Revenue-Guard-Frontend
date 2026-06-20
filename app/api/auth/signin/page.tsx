@@ -31,7 +31,7 @@ export default function SignInPage(){
   return (
     <div  className='min-h-screen flex items-center justify-center bg-gray-950'>
     <div className='bg-gray-950 p-8 rounded-xl w-96 mt-50 shadow-lg shadow-blue-500/50 text-center'>
-    <img src={'D:\ai-revenue-guard saas\frontend\ai-revenue-guard-frontend\public\lucid-origin_A_modern_minimalist_tech_logo_for_AI_Revenue_Guard_dark_background_a_shield_shap-0.jpg'} alt="" />
+    {/* <img src={'D:\ai-revenue-guard saas\frontend\ai-revenue-guard-frontend\public\lucid-origin_A_modern_minimalist_tech_logo_for_AI_Revenue_Guard_dark_background_a_shield_shap-0.jpg'} alt="" /> */}
         <h2 className='text-2xl tracking-wider font-bold'>AI Revenue Guard</h2>
         <p className='tracking-tight text-slate-500 text-center mb-6'>Sign in to your Account</p>
         <form onSubmit={handleSignIn} className='flex flex-col gap-1'>

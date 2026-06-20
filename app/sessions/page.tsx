@@ -10,7 +10,7 @@ export default function Session(){
     useEffect(() => {
             async function getdata(){
                 const gettoken = localStorage.getItem('token')
-          const ProjectIdGet = await fetch('http://ai-revenue-guard-production-e120.up.railway.app/stats',{
+          const ProjectIdGet = await fetch('https://ai-revenue-guard-production-e120.up.railway.app/stats',{
         method:'get',
         headers:{'Content-type':'application/json','Authorization':`Bearer ${gettoken}`},
     })
@@ -20,7 +20,7 @@ export default function Session(){
     const projectId = data.project[0].id;
     
 
-      const sessionsRes = await fetch(`http://ai-revenue-guard-production-e120.up.railway.app/sessions/${projectId}`,{
+      const sessionsRes = await fetch(`https://ai-revenue-guard-production-e120.up.railway.app/sessions/${projectId}`,{
         method:'GET',
         headers:{'Content-type':'application/json'}
     })

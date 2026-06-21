@@ -16,6 +16,7 @@ export default function Login(){
             body:JSON.stringify({email,password})
         })
         const data = await res.json()
+        console.log('Login response:', data) 
         if(data.token){
             localStorage.setItem("token",data.token)
             router.push('/dashboard')

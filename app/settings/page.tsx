@@ -12,7 +12,7 @@ export default function Setting(){
      async function handlewebhook(e:React.FormEvent<HTMLFormElement>){
       e.preventDefault()
       const gettoken = localStorage.getItem('token')
-      const res = await fetch('https://ai-revenue-guard-production-e990.up.railway.app/slackwebhook',{
+      const res = await fetch('https://ai-revenue-guard.onrender.com/slackwebhook',{
         method:'POST',
         headers:{'Content-type':'application/json','Authorization':`Bearer ${gettoken}`},
         body:JSON.stringify({Webhookurl})
@@ -24,7 +24,7 @@ export default function Setting(){
   useEffect(() => {
     async function getusermail(){
       const getToken = localStorage.getItem('token')
-      const res = await fetch('https://ai-revenue-guard-production-e990.up.railway.app/stats',{
+      const res = await fetch('https://ai-revenue-guard.onrender.com/stats',{
         method:'GET',
         headers:{'Content-type':'application/json','Authorization':`Bearer ${getToken}`}
       })

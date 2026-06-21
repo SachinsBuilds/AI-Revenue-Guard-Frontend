@@ -13,7 +13,7 @@ export default function SignInPage(){
 
     async function handleSignIn(e:React.FormEvent<HTMLFormElement>){
         e.preventDefault()
-         const res = await fetch('http://localhost:3001/api/auth/signin',{
+         const res = await fetch('http://localhost:3001/auth/signin',{
         method:'POST',
         headers:{'Content-type':'application/json'},
         body:JSON.stringify({email,username,password})

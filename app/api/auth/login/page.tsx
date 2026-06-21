@@ -10,7 +10,7 @@ export default function Login(){
 
     async function handleLogin(e: React.FormEvent<HTMLFormElement>){
         e.preventDefault()
-        const res = await fetch('http://localhost:3001/auth/login',{
+        const res = await fetch('https://ai-revenue-guard-production-e120.up.railway.app/auth/login',{
             method:'POST',
             headers:{'Content-type':'application/json'},
             body:JSON.stringify({email,password})

@@ -19,6 +19,7 @@ export default function SignInPage(){
         body:JSON.stringify({email,username,password})
     })
     const data = await res.json();
+     console.log('Login response:', data) 
 
     if(data.token){
         localStorage.setItem('token',data.token) //save jwt

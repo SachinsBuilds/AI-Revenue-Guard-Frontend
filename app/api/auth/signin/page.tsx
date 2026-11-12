@@ -13,7 +13,7 @@ export default function SignInPage(){
 
     async function handleSignIn(e:React.FormEvent<HTMLFormElement>){
         e.preventDefault()
-         const res = await fetch('ai-revenue-guard-production-3407d3be.up.railway.app/auth/signin',{
+         const res = await fetch('https://ai-revenue-guard-production-3407d3be.up.railway.app/auth/signin',{
         method:'POST',
         headers:{'Content-type':'application/json'},
         body:JSON.stringify({email,username,password})

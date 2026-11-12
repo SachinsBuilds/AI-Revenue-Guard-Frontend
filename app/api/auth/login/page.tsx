@@ -10,7 +10,7 @@ export default function Login(){
 
     async function handleLogin(e: React.FormEvent<HTMLFormElement>){
         e.preventDefault()
-        const res = await fetch('https://ai-revenue-guard.onrender.com/auth/login',{
+        const res = await fetch('ai-revenue-guard-production-3407d3be.up.railway.app/auth/login',{
             method:'POST',
             headers:{'Content-type':'application/json'},
             body:JSON.stringify({email,password})

@@ -50,7 +50,7 @@ export default function SessionPage(){
         async function getid(){
 
     const id = session.id;
-             const getoneid = await fetch(`https://ai-revenue-guard.onrender.com/sessions/single/${id}`,{
+             const getoneid = await fetch(`https://ai-revenue-guard-backend.onrender.com/sessions/single/${id}`,{
                 method:'GET',
                 headers:{'Content-type':'application/json'}
              })

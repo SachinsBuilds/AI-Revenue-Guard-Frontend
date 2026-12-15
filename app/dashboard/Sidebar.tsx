@@ -18,7 +18,7 @@ const Sidebar = () => {
        useEffect(() => {
              async function getdata(){
                const gettoken = localStorage.getItem('token')
-             const res = await fetch('https://ai-revenue-guard.onrender.com/stats',{
+             const res = await fetch('https://ai-revenue-guard-backend.onrender.com/stats',{
            method:'GET',
            headers:{'Content-type':'application/json',
              'Authorization':`Bearer ${gettoken}`

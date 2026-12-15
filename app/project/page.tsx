@@ -122,7 +122,7 @@ export default function ProjectPage(){
       </div>
 
       <div className='bg-gray-800 rounded-lg px-4 py-3 tracking-tightest text-gray-400 break-all'>
-        {`<script src="tracker.js" data-api-key="${p.apiKey}"></script>`}
+        {`<script src="https://ai-revenue-guard-backend.onrender.com/tracker.js" data-api-key="${p.apiKey}"></script>`}
       </div>
 
       {/* <button className='w-full bg-gray-800 hover:bg-gray-700 text-white py-2 rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-2'>

@@ -7,36 +7,105 @@ export default function Session(){
     // const [projectId,setProjectId] = useState('')
     const [sessions,setSessions] = useState<any[]>([])
 
-    useEffect(() => {
-            async function getdata(){
-                const gettoken = localStorage.getItem('token')
-          const ProjectIdGet = await fetch('https://ai-revenue-guard-backend.onrender.com/stats',{
-        method:'get',
-        headers:{'Content-type':'application/json','Authorization':`Bearer ${gettoken}`},
-    })
+    // useEffect(() => {
+    //         async function getdata(){
+    //             const gettoken = localStorage.getItem('token')
+    //       const ProjectIdGet = await fetch('https://ai-revenue-guard-backend.onrender.com/stats',{
+    //     method:'get',
+    //     headers:{'Content-type':'application/json','Authorization':`Bearer ${gettoken}`},
+    // })
 
-    const data =  await ProjectIdGet.json()
-    console.log(data)
-    const projectId = data.project[0].id;
+    // const data =  await ProjectIdGet.json()
+    // console.log(data)
+    // const projectId = data.project[0].id;
     
 
-      const sessionsRes = await fetch(`https://ai-revenue-guard-backend.onrender.com/sessions/${projectId}`,{
-        method:'GET',
-        headers:{'Content-type':'application/json'}
-    })
-    const sessiondata = await sessionsRes.json()
-    setSessions(sessiondata.data.sessions)
-    console.log(sessiondata)
+    //   const sessionsRes = await fetch(`https://ai-revenue-guard-backend.onrender.com/sessions/${projectId}`,{
+    //     method:'GET',
+    //     headers:{'Content-type':'application/json'}
+    // })
+    // const sessiondata = await sessionsRes.json()
+    // setSessions(sessiondata.data.sessions)
+    // console.log(sessiondata)
 
-    }
-    getdata()
+    // }
+    // getdata()
 
 
   
     
 
-    },[])
+    // },[])
 
+    useEffect(() => {
+  async function getdata() {
+    try {
+      const token = localStorage.getItem('token');
+
+      if (!token) {
+        console.error('Authentication token missing');
+        return;
+      }
+
+      // Fetch projects
+      const projectRes = await fetch(
+        'https://ai-revenue-guard-backend.onrender.com/stats',
+        {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        }
+      );
+
+      const projectData = await projectRes.json();
+
+      console.log('PROJECT RESPONSE:', projectData);
+
+      if (!projectRes.ok) {
+        throw new Error('Failed to fetch projects');
+      }
+
+      const projectId = projectData.project?.[0]?.id;
+
+      if (!projectId) {
+        console.error('No project ID found');
+        return;
+      }
+
+      console.log('SELECTED PROJECT ID:', projectId);
+
+      // Fetch sessions
+      const sessionsRes = await fetch(
+        `https://ai-revenue-guard-backend.onrender.com/sessions/${projectId}`,
+        {
+          method: 'GET',
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        }
+      );
+
+      const sessionData = await sessionsRes.json();
+
+      console.log('SESSIONS RESPONSE:', sessionData);
+
+      if (!sessionsRes.ok) {
+        throw new Error('Failed to fetch sessions');
+      }
+
+      const fetchedSessions = sessionData.data?.sessions;
+
+      console.log('FETCHED SESSIONS:', fetchedSessions);
+
+      setSessions(Array.isArray(fetchedSessions) ? fetchedSessions : []);
+
+    } catch (error) {
+      console.error('SESSION FETCH ERROR:', error);
+    }
+  }
+
+  getdata();
+}, []);
 
  
 

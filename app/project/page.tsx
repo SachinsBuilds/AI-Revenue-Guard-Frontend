@@ -17,7 +17,7 @@ export default function ProjectPage(){
   async function handleProject(e:React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const gettoken = localStorage.getItem('token')
-    const res = await fetch('https://ai-revenue-guard.onrender.com/create/project',{
+    const res = await fetch('https://ai-revenue-guard-backend.onrender.com/create/project',{
       method:'POST',
       headers:{'Content-type':'application/json','Authorization':`Bearer ${gettoken}`},
       body:JSON.stringify({name})
@@ -31,7 +31,7 @@ export default function ProjectPage(){
   useEffect(() => {
     async function getdata(){
       const gettokenagain = localStorage.getItem('token')
-      const resultpro = await fetch('https://ai-revenue-guard-production-e990.up.railway.app/stats',{
+      const resultpro = await fetch('https://ai-revenue-guard-backend.onrender.com/stats',{
         method:'GET',
         headers:{'Content-type':'application/json',
         'Authorization':`Bearer ${gettokenagain}`}
